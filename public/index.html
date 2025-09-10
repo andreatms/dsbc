@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Notarization - Blockchain</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/web3@4.0.3/dist/web3.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><span class="material-icons" style="vertical-align: middle;">lock</span> Document Notarization</h1>
+            <p style="margin-bottom: 10px;">Certify your documents on the Ethereum blockchain</p>
+            <div class="network-info">
+                <span class="material-icons" style="vertical-align: middle;">public</span>
+                Network: Sepolia Testnet (Chain ID: 11155111)
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab('notarize')">
+                    <span class="material-icons" style="vertical-align: middle;">edit_document</span> Notarize
+                </button>
+                <button class="tab-button" onclick="switchTab('multisig')">
+                    <span class="material-icons" style="vertical-align: middle;">group</span> Multi-Sign
+                </button>
+                <button class="tab-button" onclick="switchTab('invitations')">
+                    <span class="material-icons" style="vertical-align: middle;">mail</span> Sign Invitations
+                </button>
+                <button class="tab-button" onclick="switchTab('verify')">
+                    <span class="material-icons" style="vertical-align: middle;">check_circle</span> Verify Document
+                </button>
+                <button class="tab-button" onclick="switchTab('documents')">
+                    <span class="material-icons" style="vertical-align: middle;">description</span> My Documents
+                </button>
+            </div>
+
+            <!-- Tab Notarizzazione Singola -->
+            <div id="notarize" class="tab-content active">
+                <h3 style="margin-bottom: 10px;">Notarization</h3>
+                
+                <!-- MetaMask Connection Section -->
+                <div id="metamask-section" class="metamask-section">
+                    <div id="metamask-status">
+                        <h4><span class="material-icons" style="vertical-align: middle;">account_balance_wallet</span> Connect MetaMask</h4>
+                        <p style="margin-bottom: 10px;">Connect your MetaMask wallet to notarize documents</p>
+                        <button id="connect-wallet" class="metamask-button" onclick="connectWallet()">
+                            <span class="material-icons" style="vertical-align: middle;">link</span> Connect Wallet
+                        </button>
+                    </div>
+                </div>
+
+                <div id="network-warning" class="network-warning" style="display: none;">
+                    ⚠️ The selected network in MetaMask is not Sepolia Testnet.
+                    Please switch to Sepolia Testnet in MetaMask to continue.
+                </div>
+
+                <form id="notarizeForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="document">Select Document:</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="document" name="document" class="file-input" required>
+                            <label for="document" class="file-input-label">
+                                <span id="file-label-text"><span class="material-icons" style="vertical-align: middle;">attach_file</span> Select a file (Max. 10MB)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="checkbox-group" id="ipfs-checkbox-group">
+                            <input type="checkbox" id="uploadToIPFS" name="uploadToIPFS">
+                            <label for="uploadToIPFS">
+                                <span class="material-icons" style="vertical-align: middle;">public</span>
+                                <strong>Upload to IPFS (InterPlanetary File System)</strong>
+                                <div class="checkbox-description">
+                                    The file will be stored in a distributed manner and accessible via a permanent IPFS link
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="title">Document Title:</label>
+                        <input type="text" id="title" name="title" 
+                               placeholder="Enter the document title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="metadata">Description (optional):</label>
+                        <textarea id="metadata" name="metadata" rows="3" 
+                                placeholder="Detailed description of the document, additional notes, etc."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" disabled>
+                        <span class="btn-text"><span class="material-icons" style="vertical-align: middle;">lock</span> Notarize Document (Single Signature)</span>
+                    </button>
+                </form>
+
+                <div id="notarize-result"></div>
+            </div>
+
+            <!-- Tab Multi-Firma -->
+            <div id="multisig" class="tab-content">
+                <h3 style="margin-bottom: 10px;">Multi-Signature Notarization</h3>
+
+                <!-- Sottotab navigation -->
+                <div class="subtabs">
+                    <button class="subtab-button active" onclick="switchSubtab('create')">
+                        <span class="material-icons" style="vertical-align: middle;">edit_document</span> Create Request
+                    </button>
+                    <button class="subtab-button" onclick="switchSubtab('manage')">
+                        <span class="material-icons" style="vertical-align: middle;">list_alt</span> My Requests
+                    </button>
+                </div>
+
+                <!-- Subtab: Crea Richiesta Multi-Firma -->
+                <div id="create" class="subtab-content active">
+                    <h4 style="margin-bottom: 10px;">Create Multi-Signature Request</h4>
+
+                    <div id="multisig-metamask-section" class="metamask-section">
+                        <div id="multisig-metamask-status">
+                            <h4><span class="material-icons" style="vertical-align: middle;">account_balance_wallet</span> Connect MetaMask</h4>
+                            <p>Connect your wallet to create multi-signature requests</p>
+                            <button class="metamask-button" onclick="connectWallet()">
+                                <span class="material-icons" style="vertical-align: middle;">link</span> Connect Wallet
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="multisigForm">
+                        <div class="form-group">
+                            <label for="multisig-document">Select Document:</label>
+                            <div class="file-input-wrapper">
+                                <input type="file" id="multisig-document" class="file-input" required>
+                                <label for="multisig-document" class="file-input-label">
+                                    <span id="multisig-file-label-text">
+                                        <span class="material-icons" style="vertical-align: middle;">attach_file</span> Select a file (Max. 10MB)
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="checkbox-group" id="multisig-ipfs-checkbox-group">
+                                <input type="checkbox" id="multisigUploadToIPFS" name="multisigUploadToIPFS">
+                                <label for="multisigUploadToIPFS">
+                                    <span class="material-icons" style="vertical-align: middle;">public</span>
+                                    <strong>Upload to IPFS (InterPlanetary File System)</strong>
+                                    <div class="checkbox-description">
+                                        The file will be stored in a distributed manner and accessible via a permanent IPFS link
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="multisig-title">Document Title:</label>
+                            <input type="text" id="multisig-title" name="multisig-title" 
+                                   placeholder="Enter the document title" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="multisig-metadata">Description (optional):</label>
+                            <textarea id="multisig-metadata" rows="3" 
+                                    placeholder="Detailed description of the document, additional notes, etc."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Invited Signers:</label>
+                            <div id="signers-container">
+                                <div class="signer-input">
+                                    <input type="text" placeholder="0x... (Ethereum address)" pattern="^0x[a-fA-F0-9]{40}$">
+                                    <button type="button" onclick="removeSigner(this)" class="btn-remove">
+                                        <span class="material-icons">remove</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addSigner()" class="btn btn-secondary">
+                                <span class="material-icons" style="vertical-align: middle;">add</span> Add Signer
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="required-signatures">Required Signatures:</label>
+                            <input type="number" id="required-signatures" min="1" value="1" required>
+                            <small>Number of signatures required to complete the notarization</small>
+                        </div>
+
+                        <button type="button" id="multisig-create-btn" class="btn btn-primary" onclick="createMultiSigRequest()" disabled>
+                            <span class="material-icons" style="vertical-align: middle;">group</span> Create Multi-Signature Request
+                        </button>
+                    </form>
+
+                    <div id="multisig-create-result"></div>
+                </div>
+
+                <!-- Subtab: My Requests -->
+                <div id="manage" class="subtab-content" style="display: none;">
+                    <h4 style="margin-bottom: 10px;">My Multi-Signature Requests</h4>
+                    
+                    <button id="load-my-requests" class="btn btn-primary" onclick="loadMyRequests()" disabled>
+                        <span class="material-icons" style="vertical-align: middle;">search</span> Load My Requests
+                    </button>
+
+                    <div id="my-requests-result"></div>
+                </div>
+            </div>
+
+            <!-- Tab Invitations -->
+            <div id="invitations" class="tab-content">
+                <h3 style="margin-bottom: 10px;">Sign Invitations</h3>
+                
+                <div id="invitations-metamask-section" class="metamask-section">
+                    <div id="invitations-metamask-status">
+                        <h4><span class="material-icons" style="vertical-align: middle;">account_balance_wallet</span> Connect MetaMask</h4>
+                        <p>Connect your wallet to view invitations</p>
+                        <button class="metamask-button" onclick="connectWallet()">
+                            <span class="material-icons" style="vertical-align: middle;">link</span> Connect Wallet
+                        </button>
+                    </div>
+                </div>
+
+                <button id="load-invitations" class="btn btn-primary" onclick="loadInvitations()" disabled>
+                    <span class="material-icons" style="vertical-align: middle;">mail</span> Load Invitations
+                </button>
+
+                <div id="invitations-result"></div>
+            </div>
+
+            <!-- Tab Verification -->
+            <div id="verify" class="tab-content">
+                <h3 style="margin-bottom: 10px;">Verify a Document</h3>
+
+                <form id="verifyForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label style="margin-bottom: 20px;">Verification Method:</label>
+                        <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                            <label style="display: flex; align-items: center;">
+                                <input type="radio" name="verifyMethod" value="file" checked style="margin-right: 8px;">
+                                Upload File
+                            </label>
+                            <label style="display: flex; align-items: center;">
+                                <input type="radio" name="verifyMethod" value="hash" style="margin-right: 8px;">
+                                Enter Hash
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="verify-file-group">
+                        <label for="verifyDocument">Select Document:</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="verifyDocument" name="document" class="file-input">
+                            <label for="verifyDocument" class="file-input-label">
+                                <span id="verify-file-label-text"><span class="material-icons" style="vertical-align: middle;">attach_file</span> Click to select a file (Max. 10MB)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="verify-hash-group" style="display: none;">
+                        <label for="documentHash">Document Hash:</label>
+                        <input type="text" id="documentHash" name="documentHash" 
+                               placeholder="SHA256 hash of the document">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text"><span class="material-icons" style="vertical-align: middle;">search</span> Verify Document</span>
+                    </button>
+                </form>
+
+                <div id="verify-result"></div>
+            </div>
+
+            <!-- Tab Documents -->
+            <div id="documents" class="tab-content">
+                <h3 style="margin-bottom: 10px;">My Notarized Documents</h3>
+                
+                <div id="documents-metamask-section" class="metamask-section">
+                    <div id="documents-metamask-status">
+                        <h4><span class="material-icons" style="vertical-align: middle;">account_balance_wallet</span> Connect MetaMask</h4>
+                        <p>Connect your wallet to view your documents</p>
+                        <button class="metamask-button" onclick="connectWallet()">
+                            <span class="material-icons" style="vertical-align: middle;">link</span> Connect Wallet
+                        </button>
+                    </div>
+                </div>
+
+                <button id="load-documents" class="btn btn-primary" disabled>
+                    <span class="btn-text"><span class="material-icons" style="vertical-align: middle;">search</span> Load My Documents</span>
+                </button>
+
+                <div id="documents-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

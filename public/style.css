@@ -1,0 +1,1132 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1876D2;
+    color: #222;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.network-info {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 24px rgba(60, 72, 88, 0.10);
+    border: 1px solid #e0e3e7;
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 30px;
+    background: #f1f3f6;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.tab-button {
+    flex: 1;
+    padding: 15px 20px;
+    color: #444;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+.tab-button.active {
+    background: #1976d2;
+    color: #fff;
+    box-shadow: none;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #222;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.file-input-wrapper {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    width: 100%;
+}
+
+.file-input {
+    position: absolute;
+    left: -9999px;
+}
+
+.file-input-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border: 2px dashed #b0bec5;
+    border-radius: 8px;
+    background: #f8fafc;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.file-input-label:hover {
+    border-color: #667eea;
+    background: #f0f4ff;
+}
+
+.file-input-label.has-file {
+    border-color: #1976d2;
+    background: #e3f2fd;
+}
+
+/* Checkbox styles for IPFS upload */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.checkbox-group:hover {
+    border-color: #667eea;
+    background: #f0f4ff;
+}
+
+.checkbox-group.checked {
+    border-color: #28a745;
+    background: #f8fff8;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 15px;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    margin: 0;
+    cursor: pointer;
+    flex: 1;
+}
+
+.checkbox-description {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: #1976d2;
+    color: #fff;
+    box-shadow: none;
+}
+
+.btn-primary:hover {
+    background: #1565c0;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+}
+
+/* Download button styles */
+.btn-download {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.btn-download:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.result-card {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 10px;
+    animation: slideIn 0.5s ease;
+}
+
+.result-card.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.result-card.error {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.result-card.info {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, .3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 10px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.document-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.document-item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 4px solid #667eea;
+}
+
+.document-item.has-ipfs {
+    border-left-color: #28a745;
+    position: relative;
+}
+
+.document-item.has-ipfs::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-top: 20px solid #6f42c1;
+}
+
+.document-item.multisig {
+    border-left: 4px solid #007bff;
+}
+
+.document-hash {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    color: #6c757d;
+    word-break: break-all;
+}
+
+.ipfs-info {
+    background: #e8f5e8;
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 10px;
+    border: 1px solid #c3e6cb;
+}
+
+.metamask-section {
+    background: #f1f3f6;
+    border: 1px solid #e0e3e7;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.metamask-section.connected {
+    background: #e8f5e9;
+    border-color: #c8e6c9;
+}
+
+.metamask-section.error {
+    background: #ffebee;
+    border-color: #ffcdd2;
+}
+
+.metamask-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(90deg, #ff9800 0%, #ffb74d 100%);
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(255,152,0,0.15);
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.metamask-button .material-icons {
+    font-size: 1.4em;
+    animation: wallet-bounce 1.2s infinite alternate;
+}
+
+@keyframes wallet-bounce {
+    0% { transform: translateY(0);}
+    100% { transform: translateY(-3px);}
+}
+
+.metamask-button:hover, .metamask-button:focus {
+    background: linear-gradient(90deg, #ffa726 0%, #ff9800 100%);
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 4px 18px rgba(255,152,0,0.22);
+}
+
+.metamask-button:active {
+    background: #ff9800;
+    transform: scale(0.98);
+}
+
+.wallet-info {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    display: inline-block;
+}
+
+.address-display {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    color: #495057;
+    word-break: break-all;
+}
+
+.network-warning {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 15px 0;
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    .header h1 {
+        font-size: 2rem;
+    }
+    .tabs {
+        flex-direction: column;
+    }
+}
+
+/* Multi-sig badges */
+.multisig-badge {
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.single-sig-badge {
+    background: linear-gradient(45deg, #28a745, #1e7e34);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ipfs-badge {
+    background: linear-gradient(45deg, #6f42c1, #5a32a3);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.signer-badge {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    color: white;
+    box-shadow: 0 2px 4px rgba(40, 167, 69, 0.3);
+}
+
+/* Enhanced document relationship badges */
+.relationship-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.owner-badge {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+}
+
+/* Summary badges in header */
+.summary-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.summary-badge.owner {
+    background: rgba(0, 123, 255, 0.1);
+    color: #007bff;
+    border: 1px solid rgba(0, 123, 255, 0.3);
+}
+
+.summary-badge.signer {
+    background: rgba(40, 167, 69, 0.1);
+    color: #28a745;
+    border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+/* Document sections */
+.document-section {
+    border-left: 4px solid #e9ecef;
+    padding-left: 15px;
+    margin-bottom: 20px;
+}
+
+.document-section h4 {
+    margin: 0 0 15px 0;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Enhanced document items based on relationship */
+.document-item.owner-doc {
+    border-left: 4px solid #007bff;
+    background: linear-gradient(135deg, rgba(0, 123, 255, 0.05), rgba(0, 123, 255, 0.02));
+}
+
+.document-item.signer-doc {
+    border-left: 4px solid #28a745;
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.05), rgba(40, 167, 69, 0.02));
+}
+
+/* Enhanced single signature badge */
+.single-sig-badge {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Make multisig badge more distinctive */
+.multisig-badge {
+    background: linear-gradient(135deg, #fd7e14, #e55a00);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 4px rgba(253, 126, 20, 0.3);
+}
+
+/* IPFS badge styling */
+.ipfs-badge {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 4px rgba(23, 162, 184, 0.3);
+}
+
+/* Enhanced verification badges for verify section */
+.multisig-badge-verify {
+    background: linear-gradient(135deg, #fd7e14, #e55a00);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 4px rgba(253, 126, 20, 0.3);
+}
+
+.single-sig-badge-verify {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 4px rgba(40, 167, 69, 0.3);
+}
+
+.ipfs-badge-verify {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 4px rgba(23, 162, 184, 0.3);
+}
+
+/* Signers list for verification */
+.signers-list-verify {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.signer-item-verify {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    font-size: 0.9em;
+}
+
+/* Enhanced document relationship badges */
+.relationship-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.owner-badge {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+}
+
+.signer-badge {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    color: white;
+    box-shadow: 0 2px 4px rgba(40, 167, 69, 0.3);
+}
+
+/* Summary badges in header */
+.summary-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.summary-badge.owner {
+    background: rgba(0, 123, 255, 0.1);
+    color: #007bff;
+    border: 1px solid rgba(0, 123, 255, 0.3);
+}
+
+.summary-badge.signer {
+    background: rgba(40, 167, 69, 0.1);
+    color: #28a745;
+    border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+/* Document sections */
+.document-section {
+    border-left: 4px solid #e9ecef;
+    padding-left: 15px;
+    margin-bottom: 20px;
+}
+
+.document-section h4 {
+    margin: 0 0 15px 0;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Enhanced document items based on relationship */
+.document-item.owner-doc {
+    border-left: 4px solid #007bff;
+    background: linear-gradient(135deg, rgba(0, 123, 255, 0.05), rgba(0, 123, 255, 0.02));
+}
+
+.document-item.signer-doc {
+    border-left: 4px solid #28a745;
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.05), rgba(40, 167, 69, 0.02));
+}
+
+/* Enhanced single signature badge */
+.single-sig-badge {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Make multisig badge more distinctive */
+.multisig-badge {
+    background: linear-gradient(135deg, #fd7e14, #e55a00);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 4px rgba(253, 126, 20, 0.3);
+}
+
+/* IPFS badge styling */
+.ipfs-badge {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 4px rgba(23, 162, 184, 0.3);
+}
+
+/* Enhanced verification badges for verify section */
+.multisig-badge-verify {
+    background: linear-gradient(135deg, #fd7e14, #e55a00);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 4px rgba(253, 126, 20, 0.3);
+}
+
+.single-sig-badge-verify {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 4px rgba(40, 167, 69, 0.3);
+}
+
+.ipfs-badge-verify {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 4px rgba(23, 162, 184, 0.3);
+}
+
+/* Signers list for verification */
+.signers-list-verify {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.signer-item-verify {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    font-size: 0.9em;
+}
+
+/* Enhanced verification result styling */
+/* .result-card.success .multisig-badge, 
+.result-card.success .single-sig-badge, 
+.result-card.success .ipfs-badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+*/
+
+.result-card.success .multisig-badge {
+    border: 1px solid rgba(0, 123, 255, 0.5);
+}
+
+.result-card.success .single-sig-badge {
+    border: 1px solid rgba(40, 167, 69, 0.5);
+}
+
+.result-card.success .ipfs-badge {
+    border: 1px solid rgba(111, 66, 193, 0.5);
+}
+
+.signer-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.signer-input input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.signer-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.signature-progress {
+    background: #e9ecef;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    background: #28a745;
+    height: 8px;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.invitation-item {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.invitation-item.signed {
+    background: #d4edda;
+    border-color: #c3e6cb;
+}
+
+/* Multi-sig request and invitation styles */
+.requests-list,
+.invitations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.request-item,
+.invitation-item {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    border-left: 4px solid #007bff;
+}
+
+.request-item.executed,
+.invitation-item.executed {
+    border-left-color: #28a745;
+    background: #d4edda;
+}
+
+.request-item.expired,
+.invitation-item.expired {
+    border-left-color: #dc3545;
+    background: #f8d7da;
+}
+
+.request-item.signed,
+.invitation-item.signed {
+    border-left-color: #ffc107;
+    background: #fff3cd;
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.status-badge.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-badge.executed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-badge.expired {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-badge.signed {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #007bff, #0056b3);
+    transition: width 0.3s ease;
+}
+
+.signers-status .signers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.signers-status .signer-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9em;
+}
+
+.signers-status .signer-item.signed {
+    background: rgba(40, 167, 69, 0.1);
+    color: #155724;
+}
+
+.signers-status .signer-item.unsigned {
+    background: rgba(253, 126, 20, 0.1);
+    color: #856404;
+}
+
+.signers-status .signer-item.current-user {
+    font-weight: bold;
+    border: 2px solid #007bff;
+}
+
+.signature-status {
+    margin-left: auto;
+    font-size: 0.8em;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.request-actions,
+.invitation-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-danger {
+    background: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+    border-color: #bd2130;
+}
+
+/* Boxed style for signers list */
+.signers-info {
+    background: #f1f3f6;
+    border: 1.5px solid #e0e3e7;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 8px rgba(60, 72, 88, 0.06);
+}
+
+.signers-info .signers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.signers-info .signer-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #fff;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.95em;
+    border: 1px solid #e0e3e7;
+    transition: background 0.2s, border 0.2s;
+}
+
+.signers-info .signer-item.current-user {
+    background: #e3f2fd;
+    border: 2px solid #1976d2;
+    font-weight: bold;
+}
+
+.signers-info .signer-item .material-icons {
+    color: #1976d2;
+}
+
+.signers-info .signer-item small {
+    color: #1976d2;
+    margin-left: 4px;
+}
+
+.signers-info .signer-item:not(.current-user):hover {
+    background: #f8f9fa;
+    border-color: #b0bec5;
+}
+
+/* Sottotab Multi-Firma */
+.subtabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 4px;
+}
+.subtab-button {
+    background: none;
+    border: none;
+    outline: none;
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: #555;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+    transition: background 0.2s, color 0.2s;
+    position: relative;
+}
+.subtab-button.active,
+.subtab-button:hover {
+    background: #f5f5f5;
+    color: #1976d2;
+    font-weight: 500;
+    border-bottom: 2px solid #1976d2;
+}
+.subtab-content {
+    display: none;
+}
+.subtab-content.active {
+    display: block;
+}

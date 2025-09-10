@@ -1,0 +1,277 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "string",
+						"name": "documentHash",
+						"type": "string"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "notarizer",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "timestamp",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "metadata",
+						"type": "string"
+					}
+				],
+				"name": "DocumentNotarized",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "string",
+						"name": "documentHash",
+						"type": "string"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "verifier",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "timestamp",
+						"type": "uint256"
+					}
+				],
+				"name": "DocumentVerified",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "_documentHash",
+						"type": "string"
+					}
+				],
+				"name": "documentHashExists",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_user",
+						"type": "address"
+					}
+				],
+				"name": "getUserDocumentCount",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_user",
+						"type": "address"
+					}
+				],
+				"name": "getUserDocuments",
+				"outputs": [
+					{
+						"internalType": "string[]",
+						"name": "",
+						"type": "string[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "_documentHash",
+						"type": "string"
+					}
+				],
+				"name": "logVerification",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "_documentHash",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "_metadata",
+						"type": "string"
+					}
+				],
+				"name": "notarizeDocument",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "_documentHash",
+						"type": "string"
+					}
+				],
+				"name": "verifyDocument",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "exists",
+						"type": "bool"
+					},
+					{
+						"internalType": "address",
+						"name": "notarizer",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "timestamp",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "metadata",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {
+				"documentHashExists(string)": {
+					"details": "Check if a document hash exists in the contract",
+					"params": {
+						"_documentHash": "SHA256 hash to check"
+					},
+					"returns": {
+						"_0": "Boolean indicating existence"
+					}
+				},
+				"getUserDocumentCount(address)": {
+					"details": "Get the total number of documents notarized by a user",
+					"params": {
+						"_user": "Address of the user"
+					},
+					"returns": {
+						"_0": "Number of documents"
+					}
+				},
+				"getUserDocuments(address)": {
+					"details": "Get all documents notarized by a specific user",
+					"params": {
+						"_user": "Address of the user"
+					},
+					"returns": {
+						"_0": "Array of document hashes"
+					}
+				},
+				"logVerification(string)": {
+					"details": "Emit verification event for tracking purposes",
+					"params": {
+						"_documentHash": "SHA256 hash of the document being verified"
+					}
+				},
+				"notarizeDocument(string,string)": {
+					"details": "Notarize a document by storing its hash on the blockchain",
+					"params": {
+						"_documentHash": "SHA256 hash of the document",
+						"_metadata": "Optional metadata (document name, description)"
+					}
+				},
+				"verifyDocument(string)": {
+					"details": "Verify if a document exists and get its details",
+					"params": {
+						"_documentHash": "SHA256 hash of the document to verify"
+					},
+					"returns": {
+						"exists": "Whether the document exists",
+						"metadata": "Document metadata",
+						"notarizer": "Address that notarized the document",
+						"timestamp": "When the document was notarized"
+					}
+				}
+			},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"document-notarization/contracts/DocumentNotarization.sol": "DocumentNotarization"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"document-notarization/contracts/DocumentNotarization.sol": {
+			"keccak256": "0x7df32203e690ac40f6dac3d86c91e2c3cbadc6dd13becbdb299076ebcbefc9ef",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://bb3496e2a0fe723efcc3c77e4038bf4734ee98445c199b26403e17f7a62d460f",
+				"dweb:/ipfs/QmNxULdL7WukMvzeLixngRhiapuTM5wkdG7Sj9gLh7BLti"
+			]
+		}
+	},
+	"version": 1
+}
